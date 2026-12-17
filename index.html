@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><title>Annie Sang 桑安妮 — Objects of Affection</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#201d21;background:#fdfcf8;font:16px Arial,"Microsoft Yahei",sans-serif}body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.06;z-index:20;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='f'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E")}
+button,a{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}button:focus-visible,a:focus-visible{outline:2px solid #144dd7;outline-offset:5px}
+header,footer,nav,.identity,.views{display:flex;align-items:center;gap:2.4vw}
+header,footer{position:absolute;left:3.8%;right:3.8%;justify-content:space-between;z-index:3;font-size:14px}
+header{top:4vh}footer{bottom:4vh}.identity{gap:12px;font:normal 21px Georgia,serif}.identity svg{width:37px;height:37px;overflow:visible}
+nav{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+nav button:hover,footer button:hover,a:hover,.active{text-decoration:underline;text-underline-offset:6px}
+#wall{position:relative;height:100svh;min-height:620px;background:#fdfcf8;isolation:isolate;overflow:hidden}
+h1,h2,h3,p{margin:0;font-weight:400}.name{position:absolute;top:49%;left:50%;transform:translate(-50%,-50%);text-align:center;width:64%;pointer-events:none}
+h1{font:normal min(11.4vw,18vh)/1 'Times New Roman',serif;letter-spacing:-.068em;white-space:nowrap}h1 i{font-weight:400;letter-spacing:-.075em}.role{margin-top:2.2vh;letter-spacing:.12em;font-size:clamp(14px,1.16vw,19px)}
+.obj{position:absolute;left:var(--x);top:var(--y);width:min(var(--s),var(--v));transform:translate(-50%,-50%);mix-blend-mode:multiply}
+.art{display:block;width:100%;aspect-ratio:1;background:url(silk.png) var(--pos)/300% 200% no-repeat;transform:rotate(var(--a));transition:transform .55s cubic-bezier(.2,.8,.3,1);filter:contrast(1.04)}
+.obj:hover .art,.obj:focus-visible .art{transform:rotate(0deg) scale(1.12)}
+.obj em{position:absolute;left:50%;top:105%;transform:translateX(-50%);white-space:nowrap;font:14px Arial,sans-serif;opacity:0;transition:.2s;background:#fdfcf8;padding:4px 7px}
+.obj:hover em,.obj:focus-visible em{opacity:1}
+.obj:hover{z-index:4}
+.views{gap:17px}.views button{display:flex;align-items:center;gap:7px}.views svg{width:18px;height:18px}
+#hint{position:absolute;left:50%;transform:translateX(-50%);font:normal 15px Georgia,serif;white-space:nowrap}
+time{font:14px monospace}.lang{display:flex;gap:9px;align-items:center}
+dialog{background:#fdfcf8;border:none;width:min(860px,94vw);max-width:100%;max-height:92svh;padding:0;color:inherit;overscroll-behavior:contain}
+dialog::backdrop{background:#29223048;backdrop-filter:blur(9px)}
+.bar{position:sticky;top:0;z-index:5;background:#fdfcf8;display:flex;justify-content:space-between;align-items:center;padding:16px 5%;font:italic 19px Georgia;border-bottom:1px solid #201d2125}
+.bar button{font:30px Arial;width:40px}
+article{padding:5% 7% 7%}
+h2{font:normal clamp(32px,4vw,56px)/1.22 Georgia,"SimSun",serif;letter-spacing:-.04em;margin:10px 0 25px}
+article p{line-height:1.9;margin:16px 0}article img{display:block;width:100%;height:auto}figure{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:26px 0}figure img:first-child:nth-last-child(odd){grid-column:1/-1}
+small{font:14px monospace;color:#585157}.row{width:100%;display:flex;text-align:left;align-items:center;gap:4%;border-top:1px solid #24242435;padding:12px 0;font-size:19px}
+.row .art{width:64px;mix-blend-mode:multiply}.row small{margin-left:auto}.row:hover{color:#2446e4}.links{display:flex;flex-wrap:wrap;gap:24px;margin-top:32px}.links>*{border-bottom:1px solid;padding-bottom:5px}
+@media(max-width:740px){
+header,footer{left:5%;right:5%;font-size:14px}header{top:21px}.identity{font-size:0;gap:0}nav{gap:18px;left:46%}.lang{gap:5px}footer{bottom:24px}.views{gap:13px}#hint{bottom:46px;font-size:15px}
+.name{width:96%;top:47%}h1{font-size:18vw}.role{letter-spacing:.03em;font-size:13px}.obj{width:min(var(--m),18svh);left:var(--l);top:var(--t)}.obj em{display:none}
+.row{font-size:16px}.row small{display:none}.row .art{width:52px}dialog{max-height:94svh}article{padding:25px 6%}article p{line-height:1.7}.bar{padding:9px 5%}time{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main id="wall">
+<header><button class="identity" onclick="openPage(6)" aria-label="Annie Sang"><svg viewBox="-20 -20 40 40" id="logo"></svg>桑安妮</button><nav></nav><div class="lang"><button onclick="language(0)">中</button>/<button onclick="language(1)">EN</button></div></header>
+<div class="name"><h1>Annie <i>Sang</i></h1><p class="role"></p></div>
+<section id="objects"></section>
+<footer><div class="views"></div><span id="hint"></span><time></time></footer></main>
+<dialog><div class="bar"><span>Annie Sang</span><button aria-label="Close" onclick="box.close()">×</button></div><article></article></dialog>
+<script src="main.js"></script></body></html>
